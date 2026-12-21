@@ -1078,7 +1078,7 @@
     var headers={apikey:SUPABASE_KEY,"Content-Type":"application/json"};
     if(token) headers.Authorization="Bearer "+token;
     return fetch(SUPABASE_URL.replace(/\/+$/,"")+path,{method:body?"POST":"GET",headers:headers,body:body?JSON.stringify(body):undefined})
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(r){ if(!r.ok) return r.text().then(function(x){ var m=x; try{ var j=JSON.parse(x); m=j.error_description||j.msg||j.message||x; }catch(e){} throw new Error(r.status+" "+m); }); return r.text(); })
       .then(function(t){ return t?JSON.parse(t):null; });
   }
   function myRecord(list){ var id=getCurrentId(); return list.find(function(a){ return a.id===id; }); }
@@ -1120,7 +1120,7 @@
       saveApps(Object.keys(byId).map(function(k){ return byId[k]; }));
       renderAdmin();
       toast(r.list.length+" online applications loaded");
-    }).catch(function(){ toast("Could not load. Check the email, password and internet."); });
+    }).catch(function(e){ alert("Could not load: "+e.message); });
   });
   if(/[?&]student=1/.test(location.search)) document.querySelector('#tabs [data-view="admin"]').style.display="none";
 
