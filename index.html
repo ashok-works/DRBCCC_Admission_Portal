@@ -1370,6 +1370,10 @@
     pair("Gender",a.gender,"Mobile",a.phone);
     full("Email",a.email);
     full("Address",a.address);
+    var n=a.ids||{};
+    pair("Aadhaar no.",n.aadhaar||"-","APAAR ID",n.apaar||"-");
+    pair("UMIS no.",n.umis||"-","12th reg. no.",n.reg12||"-");
+    if(n.m10no||n.m12no) pair("10th sheet no.",n.m10no||"-","12th sheet no.",n.m12no||"-");
     y+=3;
 
     function academic(title,r,label,value){
