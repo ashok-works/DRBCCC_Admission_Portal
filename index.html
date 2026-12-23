@@ -1512,4 +1512,32 @@ lv.addEventListener("change",set);f.addEventListener("reset",function(){setTimeo
 .campus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .campus figure{margin:0;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--border)}
 .campus img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.campus figcaption{padding:10px 12px;font-weight:600}
-</style></body></html>
+</style><style>
+/* ===== alignment fixes ===== */
+/* page title boxes (Apply, Admin): give the text inner spacing */
+#view-apply>.hero,#view-admin>.hero{background:var(--surface);border:1px solid var(--border);border-left:6px solid #c2185b;padding:20px;box-shadow:none}
+.hero h1,.hero p,.hero .eyebrow{margin:0}
+/* header: full width, same edges on both sides */
+header.top{max-width:none!important;width:auto!important}
+.letterhead{margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))) calc(-1 * max(16px, env(safe-area-inset-right,0px)))}
+.letterhead img{flex:none;max-width:18vw;object-fit:contain}
+/* even spacing between headings and text */
+.view>p,.view>ul{margin:0}
+.view>h2+*{margin-top:-8px}
+/* form fields in one row line up even if a label wraps */
+.grid{align-items:end}
+.login-box{max-width:none}
+/* contact button */
+#view-contact button{align-self:flex-start;background:var(--accent);color:var(--accent-fg);border:0;border-radius:9px;padding:11px 20px;font:700 14px "Inter",system-ui,sans-serif;cursor:pointer}
+@media (max-width:600px){
+  #tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #tabs button{padding:8px 4px;font-size:12px;width:100%}
+  .photo-row{flex-wrap:nowrap}
+  .photo-actions{min-width:0;flex:1}
+  #view-college th,#view-college td{padding:7px 6px!important;font-size:12.5px}
+  #view-college th{font-size:10px;letter-spacing:0}
+  #view-college th:first-child,#view-college td:first-child{width:48%}
+  #view-college th:not(:first-child),#view-college td:not(:first-child){width:26%}
+}
+</style>
+</body></html>
